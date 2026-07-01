@@ -27,6 +27,7 @@ interface Therapist {
   client_hours: number;
   num_clients: number;
   num_sessions: number;
+  charges: number;
 }
 
 function IndividualTherapyPage() {
@@ -106,6 +107,16 @@ function IndividualTherapyPage() {
               <div className="">
                 <p>{therapist?.description}</p>
               </div>
+              {/* Only displays if charges are set and greater than 0 */}
+              {therapist?.charges && therapist.charges > 0 ? (
+                <div className="mt-2 flex items-center gap-2 font-sans-black text-lg tracking-tighter text-gray-900 opacity-90 2xl:text-xl">
+                  <span className="text-mango">Charges:</span>
+                  <span>
+                    ₹{Number(therapist.charges).toLocaleString("en-IN")} /
+                    session
+                  </span>
+                </div>
+              ) : null}
               <img
                 className="mt-8"
                 src={individualTherapyLine}
