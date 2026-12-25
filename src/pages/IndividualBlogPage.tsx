@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { BASE_URL } from "../config/env";
+import usePageMeta from "../hooks/usePageMeta";
+import NotFoundPage from "./NotFoundPage";
+import { BASE_URL } from "../config";
 import "../styles/blog.css"; // Adjust path based on your folder structure
 
 // you can also import this from your utils if you prefer
@@ -19,6 +21,9 @@ interface BlogPost {
   category: string;
   reading_time: string;
   author: string;
+  summary: string;
+  seo_title: string;
+  seo_description: string;
 }
 
 export default function IndividualBlogPage() {
@@ -27,9 +32,10 @@ export default function IndividualBlogPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setLoading(true);
     fetch(`${BASE_URL}/api/blogposts/${slug}/`)
-      .then((res) => res.json())
-      .then((data: BlogPost) => {
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: BlogPost | null) => {
         setBlog(data);
         setLoading(false);
       })
@@ -39,8 +45,20 @@ export default function IndividualBlogPage() {
       });
   }, [slug]);
 
+  // Very short SEO texts such as "rest" say less than the summary does
+  const seoDescription = blog?.seo_description ?? "";
+  usePageMeta({
+    title: blog?.title ?? (loading ? "Blog" : "Page not found"),
+    noIndex: !loading && !blog,
+    description:
+      seoDescription.length >= 50
+        ? seoDescription
+        : blog?.summary?.slice(0, 160) || undefined,
+    image: blog?.cover_image || undefined,
+  });
+
   if (loading) return <div className="pt-24 text-center">Loading…</div>;
-  if (!blog) return <div className="pt-24 text-center">Blog not found.</div>;
+  if (!blog) return <NotFoundPage />;
 
   const date = formatDate(blog.published_at);
 
@@ -62,11 +80,13 @@ export default function IndividualBlogPage() {
         {/* Meta line */}
         <div className="mb-0 flex flex-wrap items-center justify-between text-gray-500">
           <div className="text-md">
-            {date} · {blog.reading_time} · {blog.author}
+            {[date, blog.reading_time, blog.author].filter(Boolean).join(" · ")}
           </div>
-          <span className="rounded-full bg-mango bg-opacity-10 px-3 py-1 font-sans-black text-md text-mango">
-            {blog.category}
-          </span>
+          {blog.category && (
+            <span className="rounded-full bg-mango bg-opacity-10 px-3 py-1 font-sans-black text-md text-mango">
+              {blog.category}
+            </span>
+          )}
         </div>
 
         {/* Body */}

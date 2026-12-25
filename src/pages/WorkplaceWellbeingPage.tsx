@@ -1,9 +1,16 @@
-import saanpSidhi from "../assets/images/SaanpSidhi.png";
+import usePageMeta from "../hooks/usePageMeta";
+import saanpSidhi from "../assets/images/SaanpSidhi.webp";
 import saanpSidhiPhone from "../assets/images/SaanpSidhiPhone.webp";
 import saanjhLogo from "../assets/images/saanjh_logo.png";
 import bluebgwithcircles from "../assets/images/bluebgwithcircles.png";
 
 function WorkplaceWellbeingPage() {
+  usePageMeta({
+    title: "Workplace Wellbeing Workshops",
+    description:
+      "Saanjh workplace wellbeing workshops help organisations build trusting, empathetic and psychologically safe workplaces.",
+  });
+
   return (
     <>
       <div className="flex flex-col items-center justify-center bg-sapphire px-[10dvw] pb-20 pt-28 font-sans-black tracking-tighter text-white opacity-90 md:pb-24 md:pt-32 lg:pb-36 lg:pt-44">

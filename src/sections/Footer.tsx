@@ -24,7 +24,7 @@ function Footer() {
               </div>
               <div className="flex flex-col space-y-4 text-gray-400">
                 <Link to="/events">Group Sessions</Link>
-                <Link to="/services/individual-therapy">
+                <Link to="/services/collectives">
                   Individual Session
                 </Link>
                 <Link to="/services/workplace-wellbeing">

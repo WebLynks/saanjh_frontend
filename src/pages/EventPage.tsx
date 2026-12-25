@@ -1,10 +1,17 @@
+import usePageMeta from "../hooks/usePageMeta";
 import Events from "../sections/Events";
-import pearlBackgroundImgSrc from "../assets/images/pearl_background.png";
+import pearlBackgroundImgSrc from "../assets/images/pearl_background.webp";
 import EventCardLandscape from "../components/EventCardLandscape";
 import sharingCircleImgSrc from "../assets/images/sharing_circle.png";
 import sharingGroupImgSrc from "../assets/images/sharing_group.png";
 
 function Event() {
+  usePageMeta({
+    title: "Events and Group Sessions",
+    description:
+      "Upcoming and past Saanjh events, sharing circles and support groups for people who want to connect and heal together.",
+  });
+
   return (
     <>
       <div className="flex flex-col justify-between gap-[10px] pt-24 font-extrabold">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import UpdateCard from "../components/UpdateCard";
-import { BASE_URL } from "../config/env";
+import { BASE_URL } from "../config";
 
 type Blog = {
   id: number;

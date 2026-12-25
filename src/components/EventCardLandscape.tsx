@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BASE_URL } from "../config";
+import { formatEventDate } from "../utils/formatDate";
 
 type EventType = {
   id: number;
@@ -13,24 +14,6 @@ type EventType = {
   isRegisterOption: boolean;
   link:string;
 };
-
-function formatDate(isoDate: string): string {
-  const date = new Date(isoDate);
-  const day = date.getDate();
-  const month = date.toLocaleString("en-IN", { month: "long" });
-  const year = date.getFullYear();
-
-  const suffix =
-    day % 10 === 1 && day !== 11
-      ? "st"
-      : day % 10 === 2 && day !== 12
-      ? "nd"
-      : day % 10 === 3 && day !== 13
-      ? "rd"
-      : "th";
-
-  return `${day}${suffix} ${month}, ${year}`;
-}
 
 function EventCardLandscape({
   name,
@@ -64,7 +47,7 @@ function EventCardLandscape({
         </div>
         <div className="flex break-words">{details}</div>
         <div className="flex flex-wrap items-center justify-between font-sans-black text-lg tracking-tighter text-gray-900 opacity-90 2xl:text-xl">
-          <div>{`Time: ${timing}`}</div>
+          <div>{timing && `Time: ${timing}`}</div>
           <div>{date}</div>
         </div>
         {isRegisterOption && (
@@ -86,6 +69,7 @@ function EventCardLandscape({
 
 export default function EventsList() {
   const [events, setEvents] = useState<EventType[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     fetch(`${BASE_URL}/api/events/upcoming/`)
@@ -95,7 +79,7 @@ export default function EventsList() {
           id: event.id,
           name: event.title,
           imgUrl: event.image, // direct image URL
-          date: formatDate(event.date),
+          date: formatEventDate(event.date),
           amount: event.amount || "",
           numberOfSlots: event.number_of_slots || "",
           timing: event.timing || "",
@@ -104,11 +88,19 @@ export default function EventsList() {
           link: event.link || "", 
         }));
         setEvents(formattedEvents);
-      });
+        setLoaded(true);
+      })
+      .catch((err) => console.error("Failed to fetch upcoming events", err));
   }, []);
 
   return (
     <div className="flex flex-col">
+      {loaded && events.length === 0 && (
+        <p className="pt-8 text-lg">
+          No event is planned right now. New events are announced here and on
+          our Instagram.
+        </p>
+      )}
       {events.map((event) => (
         <EventCardLandscape key={event.id} {...event} />
       ))}

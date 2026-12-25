@@ -1,5 +1,6 @@
-import ruchiImage from "../assets/images/ruchi.png";
-import abhramikaImage from "../assets/images/abhramika.png";
+import ruchiImage from "../assets/images/ruchi.webp";
+import abhramikaImage from "../assets/images/abhramika.webp";
+import usePageMeta from "../hooks/usePageMeta";
 import FounderCard, { Founder } from "../components/FounderCard";
 import orangebgwithcircles from "../assets/images/orangebgwithcircles.png";
 
@@ -33,6 +34,12 @@ const founders: Founder[] = [
 ];
 
 function AboutUsPage() {
+  usePageMeta({
+    title: "Our Team",
+    description:
+      "Meet the people behind Saanjh and read why we started an inclusive, community-based mental health space.",
+  });
+
   return (
     <div>
       <div className="flex items-center justify-center px-[20dvw] pb-20 pt-28 md:pb-24 md:pt-32 lg:pb-28 lg:pt-40">

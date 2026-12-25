@@ -10,11 +10,11 @@ type EventCardProps = {
 };
 
 function EventCard({
-  name = "Loneliness",
-  date = "25th August, 2024",
-  amount = "₹400",
-  numberOfSlots = "6",
-  timing = "4 - 6 pm",
+  name,
+  date,
+  amount,
+  numberOfSlots,
+  timing,
   imgUrl,
 }: EventCardProps) {
   const src = `${BASE_URL}${imgUrl}`;
@@ -36,8 +36,8 @@ function EventCard({
             </div>
           </div>
           <div className="flex justify-between font-sans-black text-s tracking-tighter text-gray-900 opacity-90">
-            <div className="">{`Slots: ${numberOfSlots} Seats`}</div>
-            <div className="">{`Time: ${timing}`}</div>
+            <div className="">{numberOfSlots && `Slots: ${numberOfSlots}`}</div>
+            <div className="">{timing && `Time: ${timing}`}</div>
           </div>
         </div>
       </div>

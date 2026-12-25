@@ -1,8 +1,10 @@
 import individualTherapyLine from "../assets/images/IndividualTherapyLine.png";
 import saanjhLogo from "../assets/images/saanjh_logo.png";
 import { useParams } from "react-router";
+import usePageMeta from "../hooks/usePageMeta";
+import NotFoundPage from "./NotFoundPage";
 import { useEffect, useState } from "react";
-import { BASE_URL } from "../config/env";
+import { BASE_URL } from "../config";
 
 interface Certification {
   name: string;
@@ -33,15 +35,27 @@ interface Therapist {
 function IndividualTherapyPage() {
   const { slug } = useParams();
   const [therapist, setTherapist] = useState<Therapist | null>(null);
+  const [notFound, setNotFound] = useState(false);
+  usePageMeta({
+    title: therapist?.name ?? (notFound ? "Page not found" : "Therapist"),
+    noIndex: notFound,
+    description: therapist?.description.slice(0, 160) || undefined,
+    image: therapist?.image || undefined,
+  });
 
   useEffect(() => {
     if (slug) {
       fetch(`${BASE_URL}/api/therapists/${slug}/`)
-        .then((res) => res.json())
+        .then((res) => {
+          setNotFound(res.status === 404);
+          return res.ok ? res.json() : null;
+        })
         .then((data) => setTherapist(data))
         .catch((err) => console.error("Error fetching therapist:", err));
     }
   }, [slug]);
+
+  if (notFound) return <NotFoundPage />;
 
   return (
     <>

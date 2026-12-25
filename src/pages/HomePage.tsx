@@ -1,5 +1,6 @@
 import EventCardLandscape from "../components/EventCardLandscape";
-import pearlBackgroundImgSrc from "../assets/images/pearl_background.png";
+import pearlBackgroundImgSrc from "../assets/images/pearl_background.webp";
+import usePageMeta from "../hooks/usePageMeta";
 import HomeHero from "../sections/HomeHero";
 import Services from "../sections/Services";
 import Story from "../sections/Story";
@@ -7,6 +8,8 @@ import Team from "../sections/Team";
 import Updates from "../sections/Updates";
 
 function Home() {
+  usePageMeta({});
+
   return (
     <>
       <HomeHero />

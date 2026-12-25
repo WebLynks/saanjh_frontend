@@ -1,4 +1,4 @@
-import corporateTransparentImage from "../assets/images/corporate_transparent.png";
+import corporateTransparentImage from "../assets/images/corporate_transparent.webp";
 
 function Story() {
   return (

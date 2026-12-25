@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import usePageMeta from "../hooks/usePageMeta";
 import { Link } from "react-router";
-import { BASE_URL } from "../config/env";
+import { BASE_URL } from "../config";
 import handshake from "../assets/images/handshake-medium-light-skin-tone-svgrepo-com.svg";
 import smile from "../assets/images/smile-svgrepo-com.svg";
 import network from "../assets/images/network-server-svgrepo-com.svg";
@@ -32,6 +33,12 @@ interface YouTubeVideo {
 // Abstract image assets (Unsplash or SVGs)
 
 export default function OurCollectivesPage() {
+  usePageMeta({
+    title: "Our Collective",
+    description:
+      "Saanjh Collective is a community for therapists, by therapists. See what we offer, how it works and how to join.",
+  });
+
   const [therapists, setTherapists] = useState<Therapist[]>([]);
   const [videos, setVideos] = useState<YouTubeVideo[]>([]);
   useEffect(() => {

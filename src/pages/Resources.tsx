@@ -1,3 +1,4 @@
+import usePageMeta from "../hooks/usePageMeta";
 import { ClipboardIcon } from "@heroicons/react/24/outline";
 
 const helplines = [
@@ -55,6 +56,12 @@ const queerSpaces = [
 ];
 
 export default function Resources() {
+  usePageMeta({
+    title: "Mental Health Helplines and Resources",
+    description:
+      "Phone numbers and hours of mental health helplines in India, and queer friendly resources, collected by Saanjh.",
+  });
+
   return (
     <div className="px-[10dvw] pt-16 pb-24 text-gray-900">
       {/* Page Title */}

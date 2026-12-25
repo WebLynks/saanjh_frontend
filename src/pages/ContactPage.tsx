@@ -1,9 +1,17 @@
 import backgroundImgSrc from "../assets/images/background_vertical.png";
+import EnquiryForm from "../components/EnquiryForm";
+import usePageMeta from "../hooks/usePageMeta";
 import logo from "../assets/images/saanjh_logo.png";
 import instagramSquareIcon from "../assets/images/instagram_squared.png";
 import linkedinSquareIcon from "../assets/images/linkedin_squared.png";
 
 function ContactPage() {
+  usePageMeta({
+    title: "Contact",
+    description:
+      "Contact Saanjh by phone, email or our enquiry form to ask a question or book a therapy session. Based in Mumbai and Nagpur.",
+  });
+
   return (
     <div className="grid grid-cols-12">
       <div className="col-span-12 space-y-8 px-[5dvw] pb-24 pt-36 md:col-span-7">
@@ -66,7 +74,7 @@ function ContactPage() {
                 <img
                   className="size-8 rounded-md bg-orange-400 p-1"
                   src={instagramSquareIcon}
-                  alt="Instagram Icon"
+                  alt="Instagram"
                 />
               </a>
               <a
@@ -77,12 +85,13 @@ function ContactPage() {
                 <img
                   className="size-8 rounded-md bg-orange-400 p-1"
                   src={linkedinSquareIcon}
-                  alt="Facebook Icon"
+                  alt="LinkedIn"
                 />
               </a>
             </div>
           </div>
         </div>
+        <EnquiryForm />
       </div>
       <div
         className="col-span-12 flex h-96 w-full items-center justify-center bg-cover bg-no-repeat md:col-span-5 md:h-auto"

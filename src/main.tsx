@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
-import { HashRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Route, Routes } from "react-router";
 import Home from "./pages/HomePage.tsx";
 import Event from "./pages/EventPage.tsx";
 import Blog from "./pages/BlogPage.tsx";
@@ -14,13 +14,19 @@ import WorkplaceWellbeingPage from "./pages/WorkplaceWellbeingPage.tsx";
 import IndividualBlogPage from "./pages/IndividualBlogPage.tsx";
 import CollectivesPage from "./pages/CollectivesPage";
 import Resources from "./pages/Resources";
-import OurCollectivesPage from './pages/OurCollectivesPages.tsx';
+import OurCollectivesPage from "./pages/OurCollectivesPages.tsx";
+import NotFoundPage from "./pages/NotFoundPage.tsx";
 
+// Addresses used to look like /#/blogs. Old links and bookmarks keep working.
+if (window.location.hash.startsWith("#/")) {
+  window.history.replaceState(null, "", window.location.hash.slice(1));
+}
 
-
+// When adding a page here, also add it to Nginx (saanjhwellness) and to
+// saanjh_wellness_backend/sitemap.py in saanjh_backend.
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <HashRouter>
+    <BrowserRouter>
       <ScrollToTop>
         <Routes>
           <Route path="/" element={<App />}>
@@ -29,26 +35,22 @@ createRoot(document.getElementById("root")!).render(
             <Route path="blogs" element={<Blog />} />
             <Route path="blogs/:slug" element={<IndividualBlogPage />} />
             <Route path="about-us" element={<AboutUsPage />} />
-            <Route path="/our-collectives" element={<OurCollectivesPage />} />
+            <Route path="our-collectives" element={<OurCollectivesPage />} />
             <Route path="contact" element={<ContactPage />} />
-            <Route path="/resources" element={<Resources />} />
-            <Route path="services">
+            <Route path="resources" element={<Resources />} />
+            <Route path="services/collectives" element={<CollectivesPage />} />
             <Route
-                path="collectives"
-                element={<CollectivesPage />}
-              />
-              <Route
-                path="collectives/:slug"
-                element={<IndividualTherapyPage />}
-              />
-              <Route
-                path="workplace-wellbeing"
-                element={<WorkplaceWellbeingPage />}
-              />
-            </Route>
+              path="services/collectives/:slug"
+              element={<IndividualTherapyPage />}
+            />
+            <Route
+              path="services/workplace-wellbeing"
+              element={<WorkplaceWellbeingPage />}
+            />
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
       </ScrollToTop>
-    </HashRouter>
+    </BrowserRouter>
   </StrictMode>,
 );

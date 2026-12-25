@@ -1,10 +1,10 @@
 // src/assets/images/index.ts
-import corporate_transparent from "./corporate_transparent.png";
-import group_sessions_transparent from "./group_sessions_transparent.png";
-import therapy_transparent from "./therapy_transparent.png";
-import ruchi from "./ruchi.png";
-import abhramika from "./abhramika.png";
-import harshdeep from "./harshdeep.png";
+import corporate_transparent from "./corporate_transparent.webp";
+import group_sessions_transparent from "./group_sessions_transparent.webp";
+import therapy_transparent from "./therapy_transparent.webp";
+import ruchi from "./ruchi.webp";
+import abhramika from "./abhramika.webp";
+import harshdeep from "./harshdeep.webp";
 // Add more images here
 
 const images: { [key: string]: string } = {

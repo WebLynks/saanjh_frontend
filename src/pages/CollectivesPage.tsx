@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import usePageMeta from "../hooks/usePageMeta";
 import { Link } from "react-router";
-import { BASE_URL } from "../config/env";
+import { BASE_URL } from "../config";
 
 interface Therapist {
   name: string;
@@ -10,14 +11,13 @@ interface Therapist {
   years_of_experience: string;
 }
 
-// interface YouTubeVideo {
-//   title: string;
-//   iframe_code: string;
-//   description: string;
-//   created_at: string;
-// }
-
 export default function CollectivesPage() {
+  usePageMeta({
+    title: "Individual Therapy",
+    description:
+      "Meet the therapists at Saanjh and learn what individual therapy means to us: a collaborative space between you and your therapist.",
+  });
+
   const [therapists, setTherapists] = useState<Therapist[]>([]);
 
   useEffect(() => {
@@ -25,15 +25,6 @@ export default function CollectivesPage() {
       .then((res) => res.json())
       .then((data) => setTherapists(data))
       .catch((err) => console.error("Error fetching therapists:", err));
-  }, []);
-
-  // const [videos, setVideos] = useState<YouTubeVideo[]>([]);
-
-  useEffect(() => {
-    fetch(`${BASE_URL}/api/youtube/`)
-      .then((res) => res.json())
-      // .then((data) => setVideos(data))
-      .catch((err) => console.error("Failed to fetch YouTube videos:", err));
   }, []);
 
   return (
@@ -65,28 +56,6 @@ export default function CollectivesPage() {
           </p>
         </div>
       </div>
-
-      {/* Explore Our Videos */}
-      {/* <div className="mx-auto max-w-7xl px-4 pb-6 pt-12">
-        <h2 className="mb-8 font-sans-black text-5xl">Explore Our Videos</h2>
-        <div className="grid gap-8 md:grid-cols-2">
-          {videos.map((video, index) => (
-            <div key={index} className="w-full">
-              <div className="relative aspect-video w-full max-w-full overflow-hidden rounded-lg">
-                <div
-                  className="absolute inset-0"
-                  dangerouslySetInnerHTML={{ __html: video.iframe_code }}
-                />
-              </div>
-              {video.title && (
-                <p className="mt-3 text-l md:text-xl leading-snug text-gray-900">
-                  {video.title}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-      </div> */}
 
       {/* Meet Our Therapists */}
       <div className="mx-auto max-w-7xl px-6 pb-20 pt-12">

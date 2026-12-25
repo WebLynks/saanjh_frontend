@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import usePageMeta from "../hooks/usePageMeta";
 import { formatDate } from "../utils/formatDate";
-import { BASE_URL } from "../config/env";
+import { BASE_URL } from "../config";
 import BlogCard from "../components/BlogCard";
 
 interface Blog {
@@ -11,13 +12,18 @@ interface Blog {
   summary: string;
   reading_time: string;
   pinned: boolean;
-  body: string;
   cover_image: string;
   published_at?: string;
   slug: string;
 }
 
 function BlogPage() {
+  usePageMeta({
+    title: "Blogs",
+    description:
+      "Articles by the Saanjh team on therapy, rest, queer experience, inclusion and mental health in India.",
+  });
+
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -57,18 +63,14 @@ function BlogPage() {
             <h1 className="pt-6 font-sans-black text-2xl tracking-tighter text-gray-900 opacity-90 2xl:text-3xl">
               {pinnedBlog.title}
             </h1>
-            <h4 className="pt-4">{pinnedBlog.summary}</h4>
-            <p
-              className="line-clamp-6 pt-3 sm:line-clamp-2 md:line-clamp-3 lg:line-clamp-4 xl:line-clamp-5"
-              dangerouslySetInnerHTML={{ __html: pinnedBlog.body }}
-            ></p>
-            <Link to={pinnedBlog.id}>
+            <p className="line-clamp-6 pt-4">{pinnedBlog.summary}</p>
+            <Link to={`/blogs/${pinnedBlog.slug}`}>
               <div className="mt-6 w-32 cursor-pointer rounded-full bg-mango bg-opacity-50 p-2 text-center font-medium shadow-md">
                 Read More
               </div>
             </Link>
             <p className="pt-12 font-sans-regular text-lg 2xl:text-xl">
-              {`${pinnedBlog.reading_time} read`}
+              {`${pinnedBlog.reading_time || "1 min"} read`}
             </p>
           </div>
         </div>
