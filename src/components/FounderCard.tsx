@@ -31,7 +31,7 @@ function FounderCard({
             <img
               src={image}
               alt={name}
-              className="absolute bottom-0 h-[18rem] w-11/12 object-fill sm:max-md:h-[28rem] md:max-lg:h-[16rem] xl:h-[28rem]"
+              className="absolute bottom-0 h-[18rem] w-full object-cover object-top sm:max-md:h-[28rem] md:max-lg:h-[16rem] xl:h-[28rem]"
             />
           )}
         </div>

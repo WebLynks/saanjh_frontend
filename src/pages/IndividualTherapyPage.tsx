@@ -1,7 +1,9 @@
 import individualTherapyLine from "../assets/images/IndividualTherapyLine.png";
 import saanjhLogo from "../assets/images/saanjh_logo.png";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import usePageMeta from "../hooks/usePageMeta";
+import IntakeFormDialog from "../components/IntakeFormDialog";
+import TherapyProcess from "../sections/TherapyProcess";
 import NotFoundPage from "./NotFoundPage";
 import { useEffect, useState } from "react";
 import { BASE_URL } from "../config";
@@ -30,12 +32,14 @@ interface Therapist {
   num_clients: number;
   num_sessions: number;
   charges: number;
+  intake_form_url?: string;
 }
 
 function IndividualTherapyPage() {
   const { slug } = useParams();
   const [therapist, setTherapist] = useState<Therapist | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
   usePageMeta({
     title: therapist?.name ?? (notFound ? "Page not found" : "Therapist"),
     noIndex: notFound,
@@ -56,6 +60,14 @@ function IndividualTherapyPage() {
   }, [slug]);
 
   if (notFound) return <NotFoundPage />;
+
+  // "Ruchi Bhutada (she/her)" reads better without the pronouns inside a sentence
+  const name = therapist?.name.replace(/\s*\(.*\)/, "") ?? "";
+  const formUrl = therapist?.intake_form_url?.startsWith(
+    "https://docs.google.com/forms/",
+  )
+    ? therapist.intake_form_url
+    : "";
 
   return (
     <>
@@ -131,6 +143,26 @@ function IndividualTherapyPage() {
                   </span>
                 </div>
               ) : null}
+              {therapist && (
+                <div className="mt-2">
+                  {formUrl ? (
+                    <button
+                      type="button"
+                      onClick={() => setFormOpen(true)}
+                      className="rounded-full bg-mango px-8 py-3 text-lg font-medium text-gray-900 shadow-md hover:shadow-lg"
+                    >
+                      Fill Intake Form
+                    </button>
+                  ) : (
+                    <Link
+                      to="/contact"
+                      className="inline-block rounded-full bg-mango px-8 py-3 text-lg font-medium text-gray-900 shadow-md hover:shadow-lg"
+                    >
+                      Reach Out
+                    </Link>
+                  )}
+                </div>
+              )}
               <img
                 className="mt-8"
                 src={individualTherapyLine}
@@ -242,35 +274,20 @@ function IndividualTherapyPage() {
         <div className="ms-[5px] h-0.5 w-full bg-sunset"></div>
       </div>
 
-      <div className="py-8 text-center font-sans-black text-5xl tracking-tighter text-gray-900 opacity-90 2xl:text-6xl">
-        Process
-      </div>
-      <div className="grid grid-cols-3 gap-1">
-        <div className="relative col-span-3 flex h-28 items-center justify-center bg-sunset md:col-span-1">
-          <div className="absolute start-1 top-1 flex size-8 items-center justify-center bg-white font-sans-black tracking-tighter text-sunset opacity-90">
-            1.
-          </div>
-          <div className="font-sans-black text-lg tracking-tighter text-white opacity-90 2xl:text-xl">
-            Reach Out
-          </div>
-        </div>
-        <div className="relative col-span-3 flex h-28 items-center justify-center bg-sunset md:col-span-1">
-          <div className="absolute start-1 top-1 flex size-8 items-center justify-center bg-white font-sans-black tracking-tighter text-sunset opacity-90">
-            2.
-          </div>
-          <div className="font-sans-black text-lg tracking-tighter text-white opacity-90 2xl:text-xl">
-            Fill Intake Form
-          </div>
-        </div>
-        <div className="relative col-span-3 flex h-28 items-center justify-center bg-sunset md:col-span-1">
-          <div className="absolute start-1 top-1 flex size-8 items-center justify-center bg-white font-sans-black tracking-tighter text-sunset opacity-90">
-            3.
-          </div>
-          <div className="font-sans-black text-lg tracking-tighter text-white opacity-90 2xl:text-xl">
-            Schedule a Session
-          </div>
-        </div>
-      </div>
+      {therapist && (
+        <TherapyProcess
+          therapistName={name}
+          onOpenForm={formUrl ? () => setFormOpen(true) : undefined}
+        />
+      )}
+      {formUrl && (
+        <IntakeFormDialog
+          url={formUrl}
+          therapistName={name}
+          open={formOpen}
+          onClose={() => setFormOpen(false)}
+        />
+      )}
     </>
   );
 }
