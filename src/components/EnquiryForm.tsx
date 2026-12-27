@@ -6,6 +6,7 @@ const TOPICS = [
   "Group session or event",
   "Workplace wellbeing",
   "Joining the collective",
+  "Joining the mentorship",
   "Something else",
 ];
 
@@ -32,7 +33,7 @@ function EnquiryForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="font-sans-regular text-2xl tracking-tighter text-sunset opacity-90 2xl:text-3xl">
+      <div className="font-sans-black text-2xl tracking-tighter text-sunset opacity-90 2xl:text-3xl">
         Write To Us Or Book A Session
       </div>
       <div className="grid gap-4 sm:grid-cols-2">

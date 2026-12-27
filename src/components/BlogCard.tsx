@@ -32,9 +32,10 @@ function BlogCard({
           `Loading...`
         ) : (
           <img
-            className="aspect-square w-full rounded-t-lg object-fill"
+            className="aspect-video w-full rounded-t-lg object-cover"
             src={`${cover_image}`}
             alt={title}
+            loading="lazy"
           />
         )}
         <div className="flex w-full flex-col items-start">

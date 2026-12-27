@@ -7,11 +7,14 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 function Header() {
   const navigate = useNavigate();
   const location = useLocation();
-  const isPathIncludeWhitePages =
-    location.pathname.includes("/events") ||
-    location.pathname.includes("/individual-therapy") ||
-    location.pathname.includes("/contact") ||
-    location.pathname.includes("/about-us");
+  // The logo and menu button are white, so the navbar only starts out clear on
+  // pages that open with a painting or a strong colour.
+  const hasColourfulTop = [
+    "/",
+    "/our-collectives",
+    "/mentorship",
+    "/services/workplace-wellbeing",
+  ].includes(location.pathname.replace(/\/+$/, "") || "/");
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState("");
@@ -58,10 +61,10 @@ function Header() {
   return (
     <header className="fixed top-0 z-50 w-full font-sans-black tracking-tighter text-gray-900 opacity-90">
       <div
-        className={`fixed top-0 flex h-20 w-full items-center justify-between ${isAtTop && !isPathIncludeWhitePages ? "bg-transparent" : "bg-cover"} px-[5vw] transition-all duration-500 ease-in-out`}
+        className={`fixed top-0 flex h-20 w-full items-center justify-between ${isAtTop && hasColourfulTop ? "bg-transparent" : "bg-cover"} px-[5vw] transition-all duration-500 ease-in-out`}
         style={{
           backgroundImage:
-            isAtTop && !isPathIncludeWhitePages
+            isAtTop && hasColourfulTop
               ? "none"
               : `url(${headerBackgroundImage})`,
         }}
@@ -113,6 +116,13 @@ function Header() {
                     onClick={toggleMenu}
                   >
                     Our Collective
+                  </Link>
+                  <Link
+                    to="/mentorship"
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    onClick={toggleMenu}
+                  >
+                    Saanjh Mentorship
                   </Link>
                 </div>
                 <div className="absolute -top-2 right-0 h-0 w-0 border-l-8 border-r-8 border-t-8 border-l-transparent border-r-transparent border-t-pink-50"></div>
@@ -221,6 +231,13 @@ function Header() {
                   onClick={toggleMenu}
                 >
                   Our Collective
+                </Link>
+                <Link
+                  to="/mentorship"
+                  className="block p-2 text-sm text-gray-700 hover:bg-gray-100"
+                  onClick={toggleMenu}
+                >
+                  Saanjh Mentorship
                 </Link>
               </div>
             )}

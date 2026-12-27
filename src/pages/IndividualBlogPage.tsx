@@ -73,12 +73,12 @@ export default function IndividualBlogPage() {
         />
 
         {/* Title */}
-        <h1 className="mb-4 font-sans-black text-4xl text-gray-900">
+        <h1 className="mx-auto mb-4 max-w-3xl font-sans-black text-4xl text-gray-900">
           {blog.title}
         </h1>
 
         {/* Meta line */}
-        <div className="mb-0 flex flex-wrap items-center justify-between text-gray-500">
+        <div className="mx-auto mb-0 flex max-w-3xl flex-wrap items-center justify-between text-gray-500">
           <div className="text-md">
             {[date, blog.reading_time, blog.author].filter(Boolean).join(" · ")}
           </div>
@@ -90,7 +90,7 @@ export default function IndividualBlogPage() {
         </div>
 
         {/* Body */}
-        <div className="prose prose-lg prose-sans blog-content max-w-none text-gray-800">
+        <div className="prose prose-lg prose-sans blog-content text-gray-800">
           <div dangerouslySetInnerHTML={{ __html: blog.body }} />
         </div>
       </div>

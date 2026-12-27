@@ -23,19 +23,19 @@ function EventCard({
     <div className="col-span-3 md:col-span-1">
       <div className={`shadow-xl`}>
         <div className="">
-         <img className="" src={src} alt={name} />
+         <img src={src} alt={name} loading="lazy" />
         </div>
-        <div className="flex flex-col gap-8 bg-white p-4 opacity-80">
+        <div className="flex flex-col gap-8 bg-white p-4">
           <div className="flex flex-wrap justify-between">
-            <div className="font-sans-black tracking-tighter text-gray-900 opacity-90">
+            <div className="font-sans-black tracking-tighter text-gray-900">
               <div className="text-xl">{name}</div>
               <div className="text-s">{date}</div>
             </div>
-            <div className="font-sans-black text-xl tracking-tighter text-gray-900 opacity-90">
+            <div className="font-sans-black text-xl tracking-tighter text-gray-900">
               {amount}
             </div>
           </div>
-          <div className="flex justify-between font-sans-black text-s tracking-tighter text-gray-900 opacity-90">
+          <div className="flex justify-between font-sans-black text-s tracking-tighter text-gray-900">
             <div className="">{numberOfSlots && `Slots: ${numberOfSlots}`}</div>
             <div className="">{timing && `Time: ${timing}`}</div>
           </div>

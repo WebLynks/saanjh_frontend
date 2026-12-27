@@ -16,6 +16,16 @@
   letter-spacing: -0.025em;
 }
 
+/* People who ask for less motion see everything straight away */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* make any iframe inside an .aspect-video fill 100% */
 .aspect-video iframe {
   width: 100% !important;

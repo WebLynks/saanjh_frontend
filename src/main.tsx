@@ -15,6 +15,7 @@ import IndividualBlogPage from "./pages/IndividualBlogPage.tsx";
 import CollectivesPage from "./pages/CollectivesPage";
 import Resources from "./pages/Resources";
 import OurCollectivesPage from "./pages/OurCollectivesPages.tsx";
+import MentorshipPage from "./pages/MentorshipPage.tsx";
 import NotFoundPage from "./pages/NotFoundPage.tsx";
 
 // Addresses used to look like /#/blogs. Old links and bookmarks keep working.
@@ -36,6 +37,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="blogs/:slug" element={<IndividualBlogPage />} />
             <Route path="about-us" element={<AboutUsPage />} />
             <Route path="our-collectives" element={<OurCollectivesPage />} />
+            <Route path="mentorship" element={<MentorshipPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="resources" element={<Resources />} />
             <Route path="services/collectives" element={<CollectivesPage />} />

@@ -44,15 +44,15 @@ function BlogPage() {
 
   return (
     <div>
-      <div className="flex flex-col gap-0 pt-20 md:pt-0 md:flex-row">
-        <div className="w-full bg-pink-100 md:w-1/2">
+      <div className="flex flex-col gap-0 bg-pink-100 pt-20 md:flex-row md:items-center">
+        <div className="w-full md:w-1/2 md:py-[5dvw] md:pl-[5dvw]">
           <img
-            className="h-[50dvh] w-full object-cover sm:h-[90dvh] md:h-[85dvh] lg:h-[88dvh] xl:h-[92dvh] 2xl:h-[95dvh]"
+            className="aspect-video w-full object-cover md:rounded-lg md:shadow-md"
             src={`${pinnedBlog.cover_image}`}
             alt={pinnedBlog.title}
           />
         </div>
-        <div className="w-full bg-pink-100 md:w-1/2">
+        <div className="w-full md:w-1/2">
           <div className="flex flex-col p-[10dvw] sm:p-[5dvw]">
             <h3 className="font-sans-black text-lg tracking-tighter text-gray-900 opacity-90 2xl:text-xl">
               {pinnedBlog.category}
@@ -77,9 +77,11 @@ function BlogPage() {
       </div>
 
       <div className="grid grid-cols-3 justify-items-center divide-x-2 divide-y-2">
-        {blogs.map(blog => (
-          <BlogCard key={blog.id} {...blog} slug={blog.slug} />
-        ))}
+        {blogs
+          .filter(blog => blog.slug !== pinnedBlog.slug)
+          .map(blog => (
+            <BlogCard key={blog.id} {...blog} slug={blog.slug} />
+          ))}
       </div>
     </div>
   );

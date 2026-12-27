@@ -3,7 +3,13 @@
 @tailwind utilities;
 
 .blog-content {
-  @apply font-serif text-[18px] leading-relaxed text-neutral-800 max-w-6xl mx-auto px-0 pb-8 break-words;
+  @apply font-serif text-[18px] leading-relaxed text-neutral-800 max-w-3xl mx-auto px-0 pb-8 break-words;
+}
+
+/* Text pasted into the admin brings its own tiny sizes, so they are ignored */
+.blog-content :is(p, li, span, a, strong, em, u) {
+  font-size: inherit !important;
+  line-height: inherit !important;
 }
 
 .blog-content h1 {

@@ -89,7 +89,12 @@ export default function Resources() {
           >
             <h3 className="font-sans-black text-lg mb-2">{h.name}</h3>
             <div className="flex items-center justify-between">
-              <span className="font-sans-black text-2xl">{h.number}</span>
+              <a
+                href={`tel:${h.number.replace(/[^+\d]/g, "")}`}
+                className="font-sans-black text-2xl hover:underline"
+              >
+                {h.number}
+              </a>
               <button
                 onClick={() => navigator.clipboard.writeText(h.number)}
                 className="p-1 rounded hover:bg-gray-100 transition-colors"

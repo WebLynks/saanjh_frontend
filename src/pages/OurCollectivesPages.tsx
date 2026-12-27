@@ -10,11 +10,8 @@ import ppt from "../assets/images/presentation-stand-svgrepo-com.svg";
 // import hero from "../assets/images/swastik-chakraborty--HM-iX3a5go-unsplash.webp";
 // import hiking from "../assets/images/nicolas-weldingh-salLQNuOllw-unsplash.webp";
 import ourcollectives from "../assets/images/our_collectives.jpeg";
-// For animation, install and import AOS for scroll-based reveal effects
 import saanjh_logo_notext from "../assets/images/saanjh_logo.png";
 import ourcollectives_hero from "../assets/images/ourcollectives_hero.webp";
-import "aos/dist/aos.css";
-import AOS from "aos";
 
 interface Therapist {
   name: string;
@@ -42,9 +39,6 @@ export default function OurCollectivesPage() {
   const [therapists, setTherapists] = useState<Therapist[]>([]);
   const [videos, setVideos] = useState<YouTubeVideo[]>([]);
   useEffect(() => {
-    AOS.init({ once: true, duration: 750, easing: "ease-out-cubic" });
-  }, []);
-  useEffect(() => {
     fetch(`${BASE_URL}/api/therapists/`)
       .then((res) => res.json())
       .then(setTherapists)
@@ -70,7 +64,7 @@ export default function OurCollectivesPage() {
         <div className="absolute inset-0" />
         <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center px-4 py-24 text-center">
           <h1
-            className="mb-4 text-5xl font-black text-white drop-shadow-lg md:text-8xl"
+            className="mb-4 font-sans-black text-5xl text-white drop-shadow-lg md:text-8xl"
             data-aos="fade-down"
           >
             Meet Saanjh Collective
@@ -128,7 +122,7 @@ export default function OurCollectivesPage() {
               />
             </svg>
           </div>
-          <h2 className="mb-3 text-2xl font-black tracking-tight text-mango">
+          <h2 className="mb-3 font-sans-black text-2xl text-mango">
             Vision
           </h2>
           <p className="text-center text-base text-gray-700">
@@ -178,7 +172,7 @@ export default function OurCollectivesPage() {
               />
             </svg>
           </div>
-          <h2 className="mb-3 text-2xl font-black tracking-tight text-sunset">
+          <h2 className="mb-3 font-sans-black text-2xl text-sunset">
             Mission
           </h2>
           <ol className="list-inside list-decimal space-y-1 text-left text-base text-gray-700">
@@ -219,18 +213,18 @@ export default function OurCollectivesPage() {
               />
             </svg>
           </div>
-          <h2 className="mb-3 text-2xl font-black tracking-tight text-iris">
+          <h2 className="mb-3 font-sans-black text-2xl text-iris">
             Our Values
           </h2>
           <div className="flex flex-wrap justify-center gap-2">
             {[
-              { name: "Social justice", col: "bg-mango-100 text-mango" },
-              { name: "Inclusivity", col: "bg-sunset-100 text-sunset" },
-              { name: "Anti-oppressive", col: "bg-iris-100 text-iris" },
-              { name: "Intersectionality", col: "bg-mango-50 text-mango" },
-              { name: "Collaboration", col: "bg-iris-50 text-iris" },
-              { name: "Reflexivity", col: "bg-sunset-50 text-sunset" },
-              { name: "Accountability", col: "bg-mango-50 text-mango" },
+              { name: "Social justice", col: "bg-mango/15 text-mango" },
+              { name: "Inclusivity", col: "bg-sunset/15 text-sunset" },
+              { name: "Anti-oppressive", col: "bg-iris/15 text-iris" },
+              { name: "Intersectionality", col: "bg-mango/15 text-mango" },
+              { name: "Collaboration", col: "bg-iris/15 text-iris" },
+              { name: "Reflexivity", col: "bg-sunset/15 text-sunset" },
+              { name: "Accountability", col: "bg-mango/15 text-mango" },
             ].map((v, idx) => (
               <span
                 className={`rounded-full px-4 py-1 text-sm font-bold tracking-wide shadow-sm ${v.col}`}
@@ -319,7 +313,7 @@ export default function OurCollectivesPage() {
               >
                 <div>{item.icon}</div>
                 <div>
-                  <div className="mb-1 text-lg font-semibold text-sunset">
+                  <div className="mb-1 font-sans-black text-lg text-sunset">
                     {item.title}
                   </div>
                   <div className="text-sm text-gray-700">{item.desc}</div>
@@ -343,7 +337,7 @@ export default function OurCollectivesPage() {
       <section className="w-full bg-white px-4 py-10">
         <div className="mx-auto flex max-w-4xl flex-col items-center">
           <h2
-            className="mb-12 text-center text-4xl font-black text-iris md:text-5xl"
+            className="mb-12 text-center font-sans-black text-4xl text-iris md:text-5xl"
             data-aos="fade-up"
           >
             Structure & How to Join
@@ -352,13 +346,6 @@ export default function OurCollectivesPage() {
             {[
               {
                 label: "1. Eligibility",
-                icon: (
-                  <span className="bg-iris-100 flex w-12 items-center justify-center rounded-full">
-                    <span className="text-2xl font-extrabold text-sapphire">
-                      
-                    </span>
-                  </span>
-                ),
                 desc: (
                   <>
                     <b>You're a counseling or clinical psychologist</b> with a
@@ -369,13 +356,6 @@ export default function OurCollectivesPage() {
               },
               {
                 label: "2. Quick 3-step process",
-                icon: (
-                  <span className="bg-iris-100 flex w-12 items-center justify-center rounded-full">
-                    <span className="text-2xl font-extrabold text-mango">
-                      
-                    </span>
-                  </span>
-                ),
                 desc: (
                   <>
                     <span className="mb-1 block">
@@ -392,11 +372,6 @@ export default function OurCollectivesPage() {
               },
               {
                 label: "3. Membership fee",
-                icon: (
-                  <span className="bg-iris-100 flex w-12 items-center justify-center rounded-full">
-                    <span className="text-2xl font-extrabold text-iris"></span>
-                  </span>
-                ),
                 desc: (
                   <>
                     Monthly/yearly, decided together. Funds go to supervision,
@@ -411,21 +386,29 @@ export default function OurCollectivesPage() {
                 data-aos="fade-up"
                 data-aos-delay={idx * 150}
               >
-                <div className="mb-5">{step.icon}</div>
-                <h3 className="mb-2 text-xl font-semibold text-sunset">
+                <h3 className="mb-2 font-sans-black text-xl text-sunset">
                   {step.label}
                 </h3>
                 <div className="text-base text-gray-700">{step.desc}</div>
               </div>
             ))}
           </div>
+          <p className="mt-10 text-center text-base text-gray-700">
+            Still studying, or just starting out as a therapist?{" "}
+            <Link
+              to="/mentorship"
+              className="font-bold text-gray-900 underline decoration-mango decoration-2 underline-offset-4 hover:decoration-sunset"
+            >
+              See Saanjh Mentorship
+            </Link>
+          </p>
         </div>
       </section>
 
       {/* MEET OUR THERAPISTS – FULL-WIDTH, ANIMATED GRID */}
       <section className="w-full bg-white px-4 py-5">
         <h2
-          className="mb-12 text-center text-4xl font-black text-sunset md:text-5xl"
+          className="mb-12 text-center font-sans-black text-4xl text-sunset md:text-5xl"
           data-aos="fade-up"
         >
           Meet Our Therapists
@@ -448,11 +431,12 @@ export default function OurCollectivesPage() {
                     "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80"
                   }
                   alt={therapist.name}
+                  loading="lazy"
                   className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <div className="flex flex-col gap-2 p-6">
-                <h3 className="text-xl font-black text-mango group-hover:text-sunset">
+                <h3 className="font-sans-black text-xl text-mango group-hover:text-sunset">
                   {therapist.name}
                 </h3>
                 <div className="text-sm font-semibold text-iris">
@@ -464,7 +448,7 @@ export default function OurCollectivesPage() {
                   {therapist.description.split(" ").slice(0, 40).join(" ")}...
                 </p>
                 <div className="mt-3 text-right">
-                  <span className="bg-mango-100 group-hover:bg-mango-300 inline-block rounded-full px-5 py-1 text-xs font-bold text-mango transition">
+                  <span className="inline-block bg-mango/15 group-hover:bg-mango/30 rounded-full px-5 py-1 text-xs font-bold text-mango transition">
                     View Profile
                   </span>
                 </div>
@@ -479,7 +463,7 @@ export default function OurCollectivesPage() {
         <section className="w-full bg-white px-4 py-16">
           <div className="mx-auto max-w-6xl">
             <h2
-              className="mb-12 text-center text-4xl font-black text-sapphire md:text-5xl"
+              className="mb-12 text-center font-sans-black text-4xl text-sapphire md:text-5xl"
               data-aos="fade-up"
             >
               Explore Our Videos
@@ -499,7 +483,7 @@ export default function OurCollectivesPage() {
                     />
                   </div>
                   <div className="p-5">
-                    <h3 className="mb-2 text-xl font-black">{video.title}</h3>
+                    <h3 className="mb-2 font-sans-black text-xl">{video.title}</h3>
                     <p className="text-base text-gray-700">
                       {video.description}
                     </p>
@@ -530,7 +514,7 @@ export default function OurCollectivesPage() {
           />
 
           <div className="flex flex-1 flex-col items-center text-center md:items-start md:text-left">
-            <h3 className="mb-4 text-4xl font-black tracking-tight text-sunset drop-shadow-sm">
+            <h3 className="mb-4 font-sans-black text-4xl text-sunset drop-shadow-sm">
               Want to join the Collective?
             </h3>
             <p className="mb-8 text-xl text-gray-700">

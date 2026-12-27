@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import usePageMeta from "../hooks/usePageMeta";
 import { Link } from "react-router";
 import { BASE_URL } from "../config";
+import TherapyFaq from "../sections/TherapyFaq";
 
 interface Therapist {
   name: string;
@@ -30,8 +31,9 @@ export default function CollectivesPage() {
   return (
     <div className="text-gray-900">
       {/* Hero */}
-      <div className="mt-16 flex h-[45vh] md:h-[100vh] w-full items-center justify-center bg-[url('/individual_therapy_header.png')] bg-cover bg-center md:mt-0">
-        <h1 className="font-sans-black px-4 md:px-0 text-5xl md:text-8xl text-white drop-shadow-lg text-center">
+      <div className="relative mt-16 flex h-[45vh] md:h-[100vh] w-full items-center justify-center bg-[url('/individual_therapy_header.png')] bg-cover bg-center md:mt-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_36%_24%_at_center,rgb(0_0_0/0.35),transparent)]" />
+        <h1 className="relative font-sans-black px-4 md:px-0 text-5xl md:text-8xl text-white text-center [text-shadow:0_2px_6px_rgb(0_0_0/0.35),0_4px_32px_rgb(0_0_0/0.45)]">
           Individual Therapy
         </h1>
       </div>
@@ -73,6 +75,7 @@ export default function CollectivesPage() {
                 <img
                   src={therapist.image}
                   alt={therapist.name}
+                  loading="lazy"
                   className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
@@ -93,6 +96,8 @@ export default function CollectivesPage() {
           ))}
         </div>
       </div>
+
+      <TherapyFaq />
     </div>
   );
 }

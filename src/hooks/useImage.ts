@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import images from "../assets/images";
 
 type UseImageReturn = {
@@ -7,32 +6,15 @@ type UseImageReturn = {
   image: string | undefined;
 };
 
+// The addresses are known at build time, so the photo is requested on the first render.
 const useImage = (fileName: string): UseImageReturn => {
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<Error | null>(null);
-  const [image, setImage] = useState<string | undefined>(undefined);
+  const image = images[fileName];
 
-  useEffect(() => {
-    const fetchImage = async () => {
-      setLoading(true);
-      try {
-        const imagePath = images[fileName];
-        if (imagePath) {
-          setImage(imagePath);
-        } else {
-          throw new Error("Image not found");
-        }
-      } catch (err) {
-        setError(err as Error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchImage();
-  }, [fileName]);
-
-  return { loading, error, image };
+  return {
+    loading: false,
+    error: image ? null : new Error("Image not found"),
+    image,
+  };
 };
 
 export default useImage;
